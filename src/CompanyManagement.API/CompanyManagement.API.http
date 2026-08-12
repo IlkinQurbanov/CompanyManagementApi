@@ -1,0 +1,79 @@
+@host = https://localhost:7001
+@token = <login cavabındakı accessToken>
+
+### 1. Giriş
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@company.local",
+  "password": "<ilkin admin şifrəsi>"
+}
+
+### 2. İlk girişdən sonra şifrənin dəyişdirilməsi (məcburidir)
+POST {{host}}/api/auth/change-password
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "currentPassword": "<ilkin şifrə>",
+  "newPassword": "Yeni#Sifre2026",
+  "confirmPassword": "Yeni#Sifre2026"
+}
+
+### 3. Departament yaratmaq
+POST {{host}}/api/departments
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "İnformasiya Texnologiyaları",
+  "description": "Daxili sistemlərin dəstəyi"
+}
+
+### 4. İşçi əlavə etmək
+POST {{host}}/api/employees
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "firstName": "Elvin",
+  "lastName": "Məmmədov",
+  "age": 29,
+  "email": "elvin.mammadov@company.local",
+  "address": "Bakı, Nəsimi r.",
+  "salary": 2400.00,
+  "note": "Backend developer",
+  "departmentId": 1
+}
+
+### 5. Departament rəhbəri üçün login hesabı
+POST {{host}}/api/users
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "email": "manager@company.local",
+  "password": "Manager#2026",
+  "role": 2,
+  "departmentId": 1,
+  "employeeId": null
+}
+
+### 6. Maaş ödənişi
+POST {{host}}/api/payroll/run
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "year": 2026, "month": 2 }
+
+### 7. Təkrar ödəniş cəhdi -> 409 Conflict
+POST {{host}}/api/payroll/run
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{ "year": 2026, "month": 2 }
+
+### 8. İşçi siyahısı (səhifələnmiş)
+GET {{host}}/api/employees?page=1&pageSize=20&isActive=true
+Authorization: Bearer {{token}}

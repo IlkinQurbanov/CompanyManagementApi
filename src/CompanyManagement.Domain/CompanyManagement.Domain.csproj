@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+  </PropertyGroup>
+
+  <!-- Domain qatı heç bir layihəyə və heç bir xarici pakete istinad etmir. -->
+
+</Project>

@@ -1,0 +1,15 @@
+<Project>
+
+  <!--
+    Bütün layihələr üçün mərkəzi paket versiyaları. Ayrı-ayrı csproj fayllarında
+    versiya yazmaq versiya uyğunsuzluğuna (NU1605) gətirib çıxarır.
+  -->
+  <PropertyGroup>
+    <EfCoreVersion>8.0.8</EfCoreVersion>
+    <NpgsqlVersion>8.0.4</NpgsqlVersion>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+</Project>
